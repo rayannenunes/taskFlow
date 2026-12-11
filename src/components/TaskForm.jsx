@@ -1,3 +1,7 @@
+import useState from 'react'
+
+const [titulo, setTitulo] = useState ('')
+
 function TaskForm() {
     return (
         <div>
@@ -7,6 +11,8 @@ function TaskForm() {
                 <input 
                 type ="text"
                 placeholder="Digite uma tarefa"
+                value={titulo}
+                onChange={(event) => setTitulo (event.target.value)}
                 />
 
                 <button type="submit">
