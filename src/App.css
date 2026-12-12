@@ -114,5 +114,34 @@
 /* Título da tarefa */
 .task-card span {
   font-size: 1rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: anywhere ;
+}
+
+/* Conteudo da tarefa*/
+.tesk-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+/* Checkbox */
+.task-content input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #8b5cf6;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Tarefa concluida */
+.task-card.completed {
+  opacity: 0.6;
+  border-color: #6d28d9;
+}
+
+/* Texto da tarefa concluida */
+.task-card.completed span {
+  text-decoration: line-through;
+  color: #a1a1aa
 }
