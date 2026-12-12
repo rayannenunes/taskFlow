@@ -4,14 +4,26 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import TaskForm from './components/TaskForm'
+import TaskList from './components/TaskList'
 
 
 function App() {
   const [count, setCount] = useState(10)
+  const [tarefas, setTarefas] = useState([])
+
+  function adicionarTarefa(titulo){
+    const novaTarefa = {
+      id: crypto.randomUUID(), 
+      titulo: titulo
+    }
+
+    setTarefas((tarefasAtuais) => [...tarefasAtuais, novaTarefa])
+  }
 
   return (
     <>
-      <TaskForm />
+      <TaskForm onAdicionarTarefa={adicionarTarefa} />
+      <TaskList tarefas={tarefas} />
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
