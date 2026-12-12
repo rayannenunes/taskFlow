@@ -1,16 +1,17 @@
 function TaskList({ tarefas }) {
-    return(
-        <div>
+    return (
+        <section className="task-list">
             <h2> Minhas Tarefas </h2>
 
             <ul>
                 {tarefas.map((tarefa) => (
-                    <li key={tarefa.id}>
-                        {tarefa.titulo}
+                    <li key={tarefa.id} className="task-card">
+                        <span>{tarefa.titulo}</span>
                     </li>
                 ))}
             </ul>
-        </div>
+        </section>
+
     )
 }
 
