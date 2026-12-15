@@ -28,6 +28,14 @@ function App() {
     )
   }
 
+  // Excluir tarefas
+  function excluirTarefa(id) {
+    setTarefas((tarefasAtuais) =>
+      tarefasAtuais.filter((tarefa) =>
+      tarefa.id !==id)
+    )
+  }
+
   return (
     <main className="app-container">
       <header>
@@ -40,6 +48,7 @@ function App() {
       <TaskList
         tarefas={tarefas}
         onAlternarConclusao={alternarConclusao}
+        onExcluirTarefa={excluirTarefa}
       />
     </main>
   )

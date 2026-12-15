@@ -1,4 +1,4 @@
-function TaskList({ tarefas, onAlternarConclusao }) {
+function TaskList({ tarefas, onAlternarConclusao, onExcluirTarefa }) {
     return (
         <section className="task-list">
             <h2> Minhas Tarefas </h2>
@@ -17,6 +17,13 @@ function TaskList({ tarefas, onAlternarConclusao }) {
 
                             <span>{tarefa.titulo}</span>
                         </label>
+                        <button 
+                            type="button"
+                            className="delete-button"
+                            onClick={() => onExcluirTarefa(tarefa.id)}
+                            aria-label={`Excluir tarefa ${tarefa.titulo}`}>
+                                Excluir
+                        </button>
                     </li>
                 ))}
             </ul>

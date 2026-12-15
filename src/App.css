@@ -145,3 +145,38 @@
   text-decoration: line-through;
   color: #a1a1aa
 }
+
+/* Organização do Cartão */
+.task-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Botão de exclusão */
+.delete-button {
+  padding: 8px 14px;
+  background-color: transparent;
+  color: #f87171;
+  border: 1px solid #7f1d1d;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.delete-button:hover {
+  background-color: #7f1d1d;
+  color: #ffffff;
+}
+
+.delete-button:focus-visible {
+  outline: 2px solid #f87171;
+  outline-offset: 3px;
+}
