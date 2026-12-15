@@ -36,6 +36,13 @@ function App() {
     )
   }
 
+  // Editar tarefa
+  function editarTarefa(id, novoTitulo) {
+    setTarefas((tarefasAtuais) => 
+      tarefasAtuais.map((tarefa) => 
+      tarefa.id === id ? { ...tarefa, titulo: novoTitulo} : tarefa))
+  }
+
   return (
     <main className="app-container">
       <header>
@@ -49,6 +56,7 @@ function App() {
         tarefas={tarefas}
         onAlternarConclusao={alternarConclusao}
         onExcluirTarefa={excluirTarefa}
+        onEditarTarefa={editarTarefa}
       />
     </main>
   )
