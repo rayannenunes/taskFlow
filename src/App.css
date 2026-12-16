@@ -118,7 +118,7 @@
 }
 
 /* Conteudo da tarefa*/
-.tesk-content {
+.task-content {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -159,6 +159,21 @@
   min-width: 0;
 }
 
+/* Container dos botões */
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  min-width: 0;
+}
+
 /* Botão de exclusão */
 .delete-button {
   padding: 8px 14px;
@@ -181,12 +196,7 @@
   outline-offset: 3px;
 }
 
-/* Container dos botões */
-.task-action {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+
 
 /* Botão edição */
 .edit-button {
@@ -202,4 +212,53 @@
 .edit-button:hover {
   background-color: #a78bfa;
   color: #18181b;
+}
+
+/* Campo de edição */
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background-color: #18181b;
+  color: #f4f4f5;
+  border: 2px solid #8b5cf6;
+  border-radius: 8px;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+
+/* Destaque ao selecionar o campo */
+.edit-input:focus {
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+/* Botão salvar */
+.save-button {
+  padding: 8px 14px;
+  background-color: #7c3aed;
+  color: #ffffff;
+  border: 1px solid #7c3aed;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.save-button:hover {
+  background-color: #6d28d9;
+}
+
+/* Botão cancelar */
+.cancel-button {
+  padding: 8px 14px;
+  background-color: transparent;
+  color: #a1a1aa;
+  border: 1px solid #52525b;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-button:hover {
+  background-color: #3f3f46;
+  color: #ffffff;
 }
