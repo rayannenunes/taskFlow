@@ -125,13 +125,44 @@
   cursor: pointer;
 }
 
-/* Checkbox */
+/* Checkbox personalizada */
 .task-content input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: #8b5cf6;
+  width: 20px;
+  height: 20px;
   cursor: pointer;
   flex-shrink: 0;
+  appearance: none;
+  background-color: #18181b;
+  border: 2px solid #8b5cf6;
+  border-radius: 6px;
+  display: grid;
+  place-content: center;
+  transition: all 0.2s ease;
+}
+
+/* Checkbox marcado */
+.task-content input[type="checkbox"]:checked {
+  background-color: #8b5cf6;
+  border-color: #8b5cf6;
+}
+
+/* Simbolo de confirmação */
+.task-content input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Efeito hover */
+.task-content input[type="checkbox"]:hover {
+  border-color: #a78bfa;
+}
+
+/* Foco pelo teclado */
+.task-content input[type="checkbox"]:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
 }
 
 /* Tarefa concluida */
