@@ -53,6 +53,12 @@ function cancelarEdicao() {
         <section className="task-list">
             <h2> Minhas Tarefas </h2>
 
+            {tarefas.length === 0 && (
+                <p className="empty-message">
+                    Nunhuma tarefa cadastrada. Adicione sua primeira tarefa!
+                </p>
+            )}
+
             <ul>
                 {tarefas.map((tarefa) => (
                     <li key={tarefa.id} 

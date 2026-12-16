@@ -262,3 +262,14 @@
   background-color: #3f3f46;
   color: #ffffff;
 }
+
+/* Mensagem de lista vazia */
+.empty-message {
+  text-align: center;
+  padding: 32px 20px;
+  background-color: #27272a;
+  border: 1px dashed #3f3f46;
+  border-radius: 10px;
+  color: #71717a;
+  font-size: 0.95rem;
+}
