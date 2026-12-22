@@ -3,9 +3,12 @@ import './App.css'
 import TaskForm from './components/TaskForm'
 import TaskList from './components/TaskList'
 import TaskStats from './components/TaskStats'
+import TaskFilters from './components/TaskFilters'
 
 function App() {
   const [tarefas, setTarefas] = useState([])
+
+  const [filtro, setFiltro] = useState('todas')
 
   const totalTarefas = tarefas.length 
 
@@ -14,6 +17,18 @@ function App() {
   ).length
 
   const tarefasPendentes = totalTarefas - tarefasConcluidas
+
+  const tarefasFiltradas = tarefas.filter((tarefa) => {
+    if (filtro === 'pendentes') {
+      return !tarefa.concluida
+    }
+
+    if (filtro === 'concluidas') {
+      return tarefa.concluida
+    }
+
+    return true 
+  })
 
   // Adicionar uma nova tarefa
   function adicionarTarefa(titulo) {
@@ -67,8 +82,13 @@ function App() {
         concluidas={tarefasConcluidas}
       />
 
+      <TaskFilters 
+        filtro={filtro}
+        onAlterarFiltro={setFiltro}
+      />
+
       <TaskList
-        tarefas={tarefas}
+        tarefas={tarefasFiltradas}
         onAlternarConclusao={alternarConclusao}
         onExcluirTarefa={excluirTarefa}
         onEditarTarefa={editarTarefa}

@@ -363,4 +363,52 @@
     grid-template-columns: 1fr;
   }
 }
- 
+
+/* Containers dos filtros */
+.task-filters {
+  display: flex;
+  gap: 12px;
+  margin: 24px;
+}
+
+/* Botões dos filtros */
+.task-filters button {
+  padding: 10px 20px;
+  background-color: #27272a;
+  color: #a1a1aa;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Efeito hover */
+.task-filters button:hover {
+  border-color: #a78bfa;
+  color: #f4f4f5;
+}
+
+/* Filtro selecionado */
+.task-filters button.active {
+  background-color: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+/* Destaque ao navegar pelo teclado */
+.task-filters button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+/* Resposividade */
+@media (max-width: 600px) {
+  .task-filters {
+    flex-wrap: wrap;
+  }
+
+  .task-filters button {
+    flex: 1;
+  }
+}
