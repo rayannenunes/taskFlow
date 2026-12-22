@@ -2,9 +2,18 @@ import { useState } from 'react'
 import './App.css'
 import TaskForm from './components/TaskForm'
 import TaskList from './components/TaskList'
+import TaskStats from './components/TaskStats'
 
 function App() {
   const [tarefas, setTarefas] = useState([])
+
+  const totalTarefas = tarefas.length 
+
+  const tarefasConcluidas = tarefas.filter (
+    (tarefa) => tarefa.concluida
+  ).length
+
+  const tarefasPendentes = totalTarefas - tarefasConcluidas
 
   // Adicionar uma nova tarefa
   function adicionarTarefa(titulo) {
@@ -51,6 +60,12 @@ function App() {
       </header>
 
       <TaskForm onAdicionarTarefa={adicionarTarefa} />
+
+      <TaskStats 
+        total={totalTarefas}
+        pendentes={tarefasPendentes}
+        concluidas={tarefasConcluidas}
+      />
 
       <TaskList
         tarefas={tarefas}

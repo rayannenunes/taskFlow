@@ -304,3 +304,63 @@
   color: #71717a;
   font-size: 0.95rem;
 }
+
+/* Container dos indicadores */
+.task-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 32px 0;
+}
+
+/* Cartões dos indicadores */
+.stat-card {
+  background-color: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Titulos dos indicadores */
+.stat-card h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #a1a1aa;
+  margin-bottom: 12px;
+}
+
+/* Valores dos indicadores */
+.stat-card p {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Total: Violeta */ 
+.stat-card:nth-child(1) p {
+  color: #a78bfa;
+}
+
+/* Pendentes: azul */
+.stat-card:nth-child(2) p {
+  color: #60a5fa;
+}
+
+/* Concluídas: verde */
+.stat-card:nth-child(3) p {
+  color: #4ade80;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .task-stats {
+    grid-template-columns: 1fr;
+  }
+}
+ 
